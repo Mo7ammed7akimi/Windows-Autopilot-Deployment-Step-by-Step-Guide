@@ -179,7 +179,7 @@ The Enrollment Status Page (ESP) displays setup progress and blocks access to th
  
 This has two phases: a technician flow and a user flow.
  
-**Profile settings:** same as user-driven, plus **Allow pre-provisioned deployment: Yes**.
+**Profile settings:** same as user-driven, plus **Allow pre-provisioned deployment (previously known as "Allow White Glove OOBE"): Yes**.
  
 **Technician flow**
  
