@@ -112,8 +112,6 @@ If a new device is already at the initial Windows setup screen (OOBE), capture t
 1. In the Microsoft Intune admin center, navigate to **Devices > Windows > Enrollment > Windows Autopilot > Devices > Import**.
 2. Select the `.csv` file and click **Import** (processing typically takes 5–15 minutes).
 
-> **Warning:** Hardware hash CSV files contain sensitive device identifiers. Do not commit hardware hash CSV files to this repository. Add `*HWID*.csv` to `.gitignore` and delete local copies after import.
-
 #### Method 3: Convert Existing Intune-Managed Devices
 
 For corporate Windows 10/11 devices already enrolled in Intune that will be wiped and redeployed via Autopilot:
