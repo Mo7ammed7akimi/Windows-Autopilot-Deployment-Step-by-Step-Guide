@@ -133,11 +133,13 @@ To target one group tag instead:
 ```
  
 ### 3.3 Configure the Enrollment Status Page (ESP)
- 
-1. Create an ESP profile under **Windows enrollment**.
-2. Enable app and profile installation progress.
-3. Select only essential apps as blocking apps.
-4. Set a realistic timeout and assign the profile to your group.
+
+The Enrollment Status Page (ESP) displays setup progress and blocks access to the Windows desktop until critical security policies and essential apps finish installing.
+
+1. Create an ESP profile under **Devices** > **Enrollment** > **Enrollment Status Page**.
+2. Set **Show app and profile configuration progress** to **Yes**.
+3. Select only essential apps (such as security agents or Microsoft 365 Apps) as blocking apps to avoid long setup delays.
+4. Set a realistic timeout (e.g., **60 minutes**) and assign the profile to your Autopilot device group.
  
 ### 3.4 Create a deployment profile
  
