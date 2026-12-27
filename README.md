@@ -72,8 +72,7 @@ Get-WindowsAutopilotInfo -Online
 ```
  
 To import a CSV, go to **Devices > Windows > Enrollment > Windows Autopilot > Devices > Import**.
- 
-> Do not commit hardware hash CSV files to this repository. Add `*HWID*.csv` to `.gitignore`.
+
  
 ### 3.2 Create a device group
  
