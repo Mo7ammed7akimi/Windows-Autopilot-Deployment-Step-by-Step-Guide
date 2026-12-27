@@ -1,3 +1,4 @@
+
 # Windows Autopilot Deployment Scenarios: Step-by-Step Guide
  
 > Last reviewed: December 2026. Intune menu names and feature support change often, so check [Microsoft Learn](https://learn.microsoft.com/en-us/autopilot/) before a production rollout.
