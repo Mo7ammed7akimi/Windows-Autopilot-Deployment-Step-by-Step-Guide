@@ -72,22 +72,56 @@ For bulk purchases from authorized hardware vendors (Dell, HP, Lenovo, Microsoft
 
 > **Note:** Deregister Returned Devices: If you return a defective batch of laptops, the vendor can remove those specific hardware records from your Autopilot list.
  
-Ask your OEM or reseller to register devices, or collect the hardware hash yourself from an elevated PowerShell session:
- 
+#### Method 2: Manual Hardware Hash Collection (PowerShell)
+
+For testing, virtual machines, or small batches of unboxed devices, collect the hardware hash locally using Microsoft's official script from an elevated PowerShell session:
+
 ```powershell
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy RemoteSigned
 Install-Script -Name Get-WindowsAutopilotInfo -Force
- 
-# Option A: export to CSV, then import in Intune
-Get-WindowsAutopilotInfo -OutputFile .\AutopilotHWID.csv
- 
-# Option B: upload directly (requires admin sign-in)
-Get-WindowsAutopilotInfo -Online
-```
- 
-To import a CSV, go to **Devices > Windows > Enrollment > Windows Autopilot > Devices > Import**.
 
- 
+# Option A: Export to CSV, then import manually in Intune
+Get-WindowsAutopilotInfo -OutputFile .\AutopilotHWID.csv
+
+# Option B: Upload directly to Intune (prompts for Intune/Global Admin sign-in)
+Get-WindowsAutopilotInfo -Online
+
+# Optional: Include -GroupTag with either option for dynamic group sorting
+Get-WindowsAutopilotInfo -OutputFile .\AutopilotHWID.csv -GroupTag "Kiosk"
+```
+
+##### Capturing Hashes at OOBE (New Unboxed Devices)
+
+If a new device is already at the initial Windows setup screen (OOBE), capture the hash directly from OOBE without completing local account setup:
+
+1. Save the script to a USB drive beforehand:
+   ```powershell
+   Save-Script -Name Get-WindowsAutopilotInfo -Path D:\
+   ```
+2. At the OOBE region selection screen, press **`Shift + F10`** (or **`Fn + Shift + F10`**) to open Command Prompt.
+3. Launch PowerShell and append each device's hash to a single CSV on the USB drive:
+   ```powershell
+   powershell
+   Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+   D:\Get-WindowsAutopilotInfo.ps1 -OutputFile D:\AutopilotHWID.csv -Append
+   ```
+4. Shut down the device (`shutdown /s /t 0`) until its Autopilot profile is assigned in Intune.
+
+##### Importing the CSV into Intune
+
+1. In the Microsoft Intune admin center, navigate to **Devices > Windows > Enrollment > Windows Autopilot > Devices > Import**.
+2. Select the `.csv` file and click **Import** (processing typically takes 5–15 minutes).
+
+> **Warning:** Hardware hash CSV files contain sensitive device identifiers. Do not commit hardware hash CSV files to this repository. Add `*HWID*.csv` to `.gitignore` and delete local copies after import.
+
+#### Method 3: Convert Existing Intune-Managed Devices
+
+For corporate Windows 10/11 devices already enrolled in Intune that will be wiped and redeployed via Autopilot:
+
+1. Open the **Autopilot Deployment Profile** in Intune.
+2. Set **Convert all targeted devices to Autopilot** to **Yes**.
+3. Assign the profile to a security group containing the existing devices; Intune harvests their hardware hashes automatically in the background within 24–48 hours.
+
 ### 3.2 Create a device group
  
 Create a dynamic Entra security group with this rule:
