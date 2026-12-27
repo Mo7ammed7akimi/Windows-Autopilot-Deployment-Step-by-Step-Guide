@@ -110,7 +110,7 @@ Save-Script -Name Get-WindowsAutopilotInfo -Path D:\
 
 #### Method 3: Convert Existing Intune-Managed Devices
 
-Devices enrolled in Intune via manual sign-in, Entra ID join, or GPO do not automatically have their hardware hashes registered in Autopilot. To convert these existing corporate Windows 10/11 devices without collecting hashes manually:
+Devices enrolled in Intune via manual sign-in, Entra ID join, GPO, or a provisioning package do not automatically have their hardware hashes registered in Autopilot. To convert these existing corporate Windows 10/11 devices without collecting hashes manually:
 
 1. Open the **Autopilot Deployment Profile** in Intune.
 2. Set **Convert all targeted devices to Autopilot** to **Yes**.
