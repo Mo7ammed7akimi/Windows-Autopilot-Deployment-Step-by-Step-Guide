@@ -57,6 +57,20 @@ flowchart TD
 Sections 4–7 build on these steps.
  
 ### 3.1 Register devices
+
+Before a device can go through Windows Autopilot, its 4K hardware hash must be registered in the Microsoft Intune tenant. Select the registration method that fits the procurement and deployment workflow.
+
+#### Method 1: OEM or Reseller Registration (Recommended for New Orders)
+
+For bulk purchases from authorized hardware vendors (Dell, HP, Lenovo, Microsoft, or CSP resellers), the vendor can register devices directly into the tenant prior to shipment:
+
+1. Provide the vendor with the **Microsoft Entra Tenant ID** and **Primary Domain** (found in **Entra admin center > Identity > Overview**).
+2. Accept the vendor's **Partner Authorization link** (`https://microsoft.com...`) using a **Global Administrator** account.
+3. Optionally specify a **Group Tag** (e.g., `Kiosk`, `Sales`) on the purchase order so devices are automatically categorized upon upload.
+
+> **Note:** Vendor registration access can be reviewed or revoked anytime under **Microsoft 365 admin center > Settings > Partner relationships**.
+
+
  
 Ask your OEM or reseller to register devices, or collect the hardware hash yourself from an elevated PowerShell session:
  
