@@ -120,7 +120,7 @@ Devices enrolled in Intune via manual sign-in, Entra ID join, GPO, or a provisio
 
 ### 3.2 Create a device group
  
-Create a dynamic Entra security group with this rule:
+Create a dynamic device security group in Microsoft Entra ID with this rule:
  
 ```text
 (device.devicePhysicalIDs -any (_ -startsWith "[ZTDId]"))
