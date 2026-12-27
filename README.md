@@ -91,7 +91,6 @@ Save-Script -Name Get-WindowsAutopilotInfo -Path D:\
 2. Press **`Shift + F10`** (or **`Fn + Shift + F10`**) to open Command Prompt.
 3. Launch PowerShell and verify the drive letter assigned to the USB stick:
    ```powershell
-   powershell
    Get-Volume | Where-Object DriveType -eq 'Removable'
    ```
 4. Bypass the execution policy for the current session and append the device's hardware hash to a single CSV on the USB drive (replace `D:\` if the USB was assigned a different letter):
