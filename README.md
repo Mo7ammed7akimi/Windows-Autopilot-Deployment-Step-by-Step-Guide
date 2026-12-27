@@ -59,7 +59,7 @@ Sections 4–7 build on these steps.
  
 ### 3.1 Register devices
 
-Before a device can go through Windows Autopilot, its 4K hardware hash must be registered in the Microsoft Intune tenant. Select the registration method that fits the procurement and deployment workflow.
+Before a device can go through Windows Autopilot, its hardware hash must be registered in the Microsoft Intune tenant. Select the registration method that fits the procurement and deployment workflow.
 
 #### Method 1: OEM or Reseller Registration (Recommended for New Orders)
 
