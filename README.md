@@ -70,7 +70,7 @@ For bulk purchases from authorized hardware vendors (Dell, HP, Lenovo, Microsoft
 
 > **Note:** Vendor registration access can be reviewed or revoked anytime under **Microsoft 365 admin center > Settings > Partner relationships**.
 
-
+> **Note:** Deregister Returned Devices: If you return a defective batch of laptops, the vendor can remove those specific hardware records from your Autopilot list.
  
 Ask your OEM or reseller to register devices, or collect the hardware hash yourself from an elevated PowerShell session:
  
