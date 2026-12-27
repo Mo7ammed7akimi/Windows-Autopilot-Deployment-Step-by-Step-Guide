@@ -176,6 +176,8 @@ The Enrollment Status Page (ESP) displays setup progress and blocks access to th
 5. Ensure the device can reach a domain controller, directly or through a supported VPN setup.
  
 ## 5. Pre-provisioning
+
+Pre-provisioning to let IT technicians or hardware vendors pre-install heavy applications, security policies, and Windows updates ahead of time so the end user gets a ready-to-work PC in minutes instead of waiting hours during their first sign-in.
  
 This has two phases: a technician flow and a user flow.
  
